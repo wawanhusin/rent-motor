@@ -1,3 +1,4 @@
+import getSupabaseAdmin from '../../lib/supabaseAdmin'
 import { createClient } from '../../utils/supabase/server'
 import { tambahMotor, updateStatusRental } from './actions'
 
@@ -23,7 +24,17 @@ interface AdminRentalData {
 }
 
 export default async function AdminDashboard() {
-  const supabase = await createClient()
+  // Buat supabase admin client secara aman (akan melempar error jika env tidak diset)
+  let supabase
+  let missingServiceKey = false
+
+  try {
+    supabase = getSupabaseAdmin()
+  } catch (e) {
+    // fallback: coba gunakan createClient() yang memakai session cookie (jika admin login)
+    missingServiceKey = true
+    supabase = await createClient()
+  }
 
   // TAHAP 2: Query Select dengan Join ke tabel 'profiles'
   const { data, error } = await supabase

@@ -20,6 +20,17 @@ export default async function RiwayatSewaPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
+  // Jika user belum login, tampilkan pesan dan link ke halaman login
+  if (!user) {
+    return (
+      <div className="p-8 bg-white min-h-screen text-slate-900">
+        <div className="text-center py-20">
+          <p className="text-slate-500">Silakan <a href="/login" className="text-blue-600 underline">login</a> untuk melihat riwayat sewa Anda.</p>
+        </div>
+      </div>
+    )
+  }
+
   // 2. Ambil data rentals beserta relasi motorcycles
   const { data, error } = await supabase
     .from('rentals')

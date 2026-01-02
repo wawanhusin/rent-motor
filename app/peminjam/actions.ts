@@ -48,9 +48,13 @@ export async function buatPesananRental(formData: FormData) {
 
   if (!user) throw new Error("Silakan login terlebih dahulu")
 
-  const data = {
+  // ambil motor id dari form (dukungan untuk nama field 'motor_id' atau 'motorcycle_id')
+  const motorId = (formData.get('motor_id') ?? formData.get('motorcycle_id')) as string | null
+
+  const data: any = {
     user_id: user.id,
-    motor_id: formData.get('motor_id'),
+    motor_id: motorId,
+    motorcycle_id: motorId, // beberapa skema menggunakan motorcycle_id sebagai foreign key
     tgl_mulai: formData.get('tgl_mulai'),
     tgl_kembali: formData.get('tgl_kembali'),
     total_harga: Number(formData.get('total_harga')),

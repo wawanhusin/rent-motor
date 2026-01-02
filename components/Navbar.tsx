@@ -17,7 +17,7 @@ export default function Navbar({ userEmail }: { userEmail?: string }) {
       <div className="max-w-6xl mx-auto flex justify-between items-center">
         <div className="flex gap-6 items-center">
           <Link href="/peminjam" className="text-xl font-extrabold tracking-tighter hover:text-blue-400 transition">
-            ANRAZ<span className="text-blue-500">MOTORent</span>
+            RENT<span className="text-blue-500">moto</span>
           </Link>
           
           <div className="hidden md:flex gap-4 text-sm font-medium">
